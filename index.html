@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spanish Price Board</title>
+<meta name="description" content="Trade prices for Spanish olive oil, olives, pigs, ibérico meats, manchego milk and almonds, with UK shop prices and import costs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f7b93e'/%3E%3Cpath d='M7 21.5l6-6 4.5 4L25 11' stroke='%234b111b' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<style>@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2")}</style>
+<style>
+/* Ops Hub layout and type, in its own colours. Change the board's colours in the line marked COLOURS */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140d0f);--panel:light-dark(#f9f6f6,#1f1518);--card:light-dark(#ffffff,#191114);--ink:light-dark(#1f1517,#efe6e7);--mute:light-dark(#62565a,#b8a6aa);--line:light-dark(#e6dcdd,#3a2a2e);--red:light-dark(#c4281c,#ff7a6e);--grn:light-dark(#0f7a4a,#4ccc8a);--amb:light-dark(#9a6100,#f0b43c);--sel:light-dark(var(--band),var(--hi));--selink:light-dark(#ffffff,var(--onhi));--tile:var(--band);--tilet:var(--hi);--hit:var(--hi);--bt:#ffffff;--bl:rgb(255 255 255 / .16);--bup:#6fdd9f;--bdn:#ffa198}
+/* COLOURS */
+:root{--band:#651a26;--deep:#4b111b;--hi:#f7b93e;--onhi:#4b111b;--bm:#eccfd0;--glow:rgb(247 185 62 / .14);--acc:light-dark(#8f2537,#f0a0a8);--accbg:light-dark(#fbeeee,#3a1a1f)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:700}h3{font-size:18px;font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding:clamp(22px,3.5vw,44px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.num{font-variant-numeric:tabular-nums}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:8px;background:var(--hi);color:var(--onhi);padding:8px 12px;border-radius:6px;z-index:30}
+
+.top{position:sticky;top:0;z-index:20;background:var(--band);border-bottom:1px solid var(--bl);color:var(--bt)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:10px max(4vw,16px)}
+.top :focus-visible,.hero :focus-visible,.tape :focus-visible,footer :focus-visible{outline-color:var(--hit)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;color:var(--bt)}
+.brand svg,.fbrand svg{flex:none;width:32px;height:32px}
+.brand em{font-style:normal;color:var(--hit)}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav a{flex:none;padding:9px 6px;border-radius:6px;color:var(--bm);text-decoration:none;font-weight:500;font-size:14.5px;white-space:nowrap}
+nav a:hover{color:var(--bt);background:var(--bl)}
+nav a[aria-current=page]{color:var(--bt);background:var(--bl);box-shadow:inset 0 -3px 0 var(--hi)}
+.cur{flex:none;display:flex;border:1px solid var(--bl);border-radius:6px;overflow:hidden}
+.cur button{border:0;background:transparent;color:var(--bm);min-width:42px;min-height:38px;font-weight:600}
+.cur button[aria-pressed=true]{background:var(--hi);color:var(--onhi)}
+@media(max-width:760px){.top .wrap{flex-wrap:wrap;gap:6px}nav{flex-basis:100%;order:2}.cur{margin-left:auto}}
+
+.hero{background:var(--band);color:var(--bt);padding:clamp(26px,4.4vw,56px) max(4vw,16px) clamp(24px,3.4vw,44px);background-image:radial-gradient(900px 420px at 85% 10%,var(--glow),transparent 70%)}
+.hero-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.kick{margin:0 0 12px;font-weight:600;color:var(--hit);font-size:15.5px}
+.hero h1{font-size:clamp(30px,4.2vw,46px);font-weight:700}
+.lede{font-size:18px;max-width:56ch;color:var(--bm);margin:14px 0 0}
+.brd{background:var(--deep);border:1px solid var(--bl);border-radius:12px;padding:6px 18px;box-shadow:0 14px 34px rgb(0 0 0 / .28)}
+.brd button{display:grid;grid-template-columns:62px minmax(0,1fr) auto 104px;gap:12px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--bl);background:none;color:var(--bt);text-align:left;padding:13px 0}
+.brd button:last-child{border-bottom:0}
+.brd button:hover .bn{color:var(--hit)}
+.brd .bs{font-weight:700;color:var(--hit)}
+.brd .bn{color:var(--bm);font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brd .bp{font-size:24px;font-weight:700;letter-spacing:-.01em}
+.brd .mv{justify-content:flex-end}
+@media(max-width:900px){.hero-g{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.brd{display:none}}
+.hazard{height:8px;background:repeating-linear-gradient(-45deg,var(--hi) 0 14px,var(--band) 14px 28px)}
+
+.mv{display:inline-flex;align-items:center;gap:5px;font-weight:600;white-space:nowrap}
+.mv svg{width:10px;height:10px;flex:none}
+.up{color:var(--grn)}.dn{color:var(--red)}.fl{color:var(--mute)}
+.dark .up{color:var(--bup)}.dark .dn{color:var(--bdn)}.dark .fl{color:var(--bm)}
+
+.tape{display:flex;align-items:stretch;background:var(--deep);color:var(--bt)}
+.tape button.pp{flex:none;width:48px;border:0;border-right:1px solid var(--bl);background:var(--band);color:var(--hit);display:grid;place-items:center;z-index:1}
+.tape .run{overflow:hidden;flex:1}
+.tape .in{display:flex;width:max-content;animation:run var(--t,50s) linear infinite}
+.tape.off .in,.tape:hover .in{animation-play-state:paused}
+.tape ul{display:flex;list-style:none;margin:0;padding:0}
+.tape li{display:flex;gap:9px;align-items:center;padding:12px 22px;white-space:nowrap;font-size:15px}
+.tape li b{color:var(--hit)}
+@keyframes run{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tape .in{animation:none}.tape .run{overflow-x:auto}.tape .pp,.tape ul+ul{display:none}}
+
+.vh{margin-bottom:20px}
+.vh h2::before{content:'';display:block;width:38px;height:5px;border-radius:3px;background:var(--hi);margin-bottom:12px}
+.vh p{margin:6px 0 0;color:var(--mute);max-width:72ch}
+.warn{border-left:4px solid var(--amb);background:var(--panel);padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 18px}
+.cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px}
+.q{border-top:4px solid var(--hi);position:sticky;top:84px}
+@media(max-width:980px){.cols{grid-template-columns:minmax(0,1fr)}.q{position:static;order:-1}}
+.qh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 18px;align-items:start}
+.qh small{display:block;color:var(--mute);font-size:14px;margin-top:3px}
+.qp{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:12px 0 2px}
+.qp b{font-size:38px;line-height:1.1;letter-spacing:-.02em}
+.qp span.u{color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 6px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:6px 13px;min-height:40px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:var(--selink)}
+.ch{position:relative;touch-action:pan-y}
+.ch svg{display:block;width:100%;height:230px;overflow:visible}
+.ch text{font:13px Inter,system-ui,sans-serif;fill:var(--mute)}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:13.5px;box-shadow:0 8px 20px rgb(12 30 60 / .16);white-space:nowrap}
+.tip b{display:block;font-size:15px}
+.hl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 10px}
+.hl div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.hl span{display:block;font-size:13.5px;color:var(--mute)}.hl b{font-size:18px}
+details summary{cursor:pointer;font-weight:600;padding:8px 0;min-height:40px}
+.fig{max-height:260px;overflow:auto}
+.fig table{width:100%;border-collapse:collapse;font-size:14.5px}
+.fig th,.fig td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+.fig th:first-child,.fig td:first-child{text-align:left}
+
+.mk{width:100%;border-collapse:collapse}
+.mk th{font-size:14px;font-weight:600;color:var(--mute);text-align:right;padding:8px 10px;border-bottom:2px solid var(--ink);white-space:nowrap}
+.mk th:first-child,.mk td:first-child{text-align:left;padding-left:8px}
+.mk td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+.mk .grp td{padding:22px 8px 8px;font-weight:700;font-size:18px;text-align:left;border-bottom-color:var(--ink)}
+.mk tr.r{cursor:pointer}
+.mk tr.r:hover{background:var(--panel)}
+.mk tr.on{background:var(--accbg);box-shadow:inset 4px 0 0 var(--hi)}
+.mk .nm{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:center;border:0;background:none;padding:0;text-align:left;width:100%}
+.sy{display:inline-grid;place-items:center;height:30px;border-radius:6px;background:var(--tile);color:var(--tilet);font-weight:700;font-size:13px;border:1px solid rgb(255 255 255 / .08)}
+.nm b{display:block;font-weight:600;line-height:1.3}.nm small{color:var(--mute);font-size:13.5px;line-height:1.35;display:block}
+.mk .pr{font-weight:700;font-size:17px;white-space:nowrap}
+.mk .pr.old{color:var(--mute);font-weight:600}
+.mk .sp svg{width:84px;height:28px;display:block;margin-left:auto}
+.mk .dt{color:var(--mute);font-size:14px;white-space:nowrap}
+.mk .mob{display:none}
+@media(max-width:600px){
+ .mk .sp,.mk .c,.mk thead{display:none}
+ .mk .dt{display:none}.mk .mob{display:block;font-size:14px;font-weight:600}
+ .mk .nm{grid-template-columns:56px minmax(0,1fr)}
+ .mk td{padding:11px 6px}
+}
+.src{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.src{grid-template-columns:minmax(0,1fr)}}
+.src p{margin:8px 0 0}.src .note{margin-top:10px}
+
+.sub{margin:30px 0 4px;font-size:20px}#made .sub{margin-bottom:8px}#made .rates{min-width:0}@media(max-width:600px){#made .rates{font-size:14.5px}#made th:last-child,#made td:last-child{display:none}#made th,#made td{padding:10px 6px}}#made .note{margin-top:12px;max-width:80ch}
+.mk .un{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.shop td:nth-child(2),.shop th:nth-child(2){text-align:left}
+.shop .nm{display:block}.shop td a{color:inherit;text-decoration-color:var(--line);text-underline-offset:3px}.shop td a:hover{color:var(--acc)}
+.shop .of{display:block;font-size:13.5px;color:var(--mute);white-space:normal}
+.shop .pr small{font-weight:500;color:var(--mute);font-size:13.5px}
+@media(max-width:600px){.shop .k{display:none}.shop .mob{display:block;color:var(--mute);font-weight:400}}
+@media(min-width:601px){.shop .mob{display:none}}
+.gap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gap div{border:1px solid var(--line);border-top:4px solid var(--hi);border-radius:10px;padding:14px 16px;background:var(--card)}
+.gap b{display:block;font-size:clamp(24px,3vw,32px);line-height:1.15}.gap span{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.gap{grid-template-columns:minmax(0,1fr)}}
+.calc{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start;margin-bottom:34px}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.ff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:420px){.ff{grid-template-columns:minmax(0,1fr)}}
+.ff label{display:grid;gap:5px;font-weight:600;font-size:14.5px;align-content:start}
+.ff small{font-weight:400;color:var(--mute);font-size:13.5px;line-height:1.4}
+.ff input,.ff select{font:inherit;font-size:16px;font-weight:400;width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:inherit}
+.res{background:var(--band);color:var(--bt);border-radius:10px;padding:20px;position:sticky;top:84px}
+@media(max-width:860px){.res{position:static}}
+.res p{margin:0;color:var(--bm);font-size:14.5px}
+.res .big{font-size:40px;font-weight:700;line-height:1.15;color:var(--hit);letter-spacing:-.02em}
+.res table{width:100%;border-collapse:collapse;margin:14px 0 12px}
+.res td{padding:8px 0;border-bottom:1px solid var(--bl);vertical-align:top}.res td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:12px}
+.res td small{display:block;color:var(--bm);font-size:13.5px;line-height:1.4}
+.tw{overflow-x:auto}
+.rates{width:100%;border-collapse:collapse;font-size:15px;min-width:620px}
+.rates th,.rates td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}.rates th{font-size:14px;color:var(--mute);border-bottom:2px solid var(--ink)}
+.src ul{margin:8px 0 0;padding-left:20px}.src li{margin:4px 0}
+
+footer{position:relative;background:var(--band);color:var(--bm)}
+footer::before{content:'';position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(-45deg,var(--hi) 0 12px,var(--band) 12px 24px)}
+footer p{max-width:80ch}footer a{color:var(--hit)}
+.fbrand{display:flex;align-items:center;gap:10px}.fbrand b{color:var(--bt)}
+</style>
+</head>
+<body>
+<header class="top"><a class="skip" href="#main">Skip to prices</a><div class="wrap">
+  <a class="brand" href="#all" aria-label="Spanish Price Board, home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--hi)"/><path d="M7 21.5l6-6 4.5 4L25 11" stroke="var(--onhi)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Spanish Price <em>Board</em></span></a>
+  <nav aria-label="Sections"><a href="#all">All prices</a><a href="#oil">Olive oil</a><a href="#olives">Olives</a><a href="#pigs">Pigs and pork</a><a href="#meats">Cured meats</a><a href="#more">Cheese, almonds</a><a href="#shops">UK shops</a><a href="#import">Import costs</a><a href="#sources">Sources</a></nav>
+  <div class="cur" id="cur" role="group" aria-label="Currency" hidden><button type="button" data-c="eur" aria-label="Euros">€</button><button type="button" data-c="gbp" aria-label="Pounds">£</button></div>
+</div></header>
+
+<div class="hero" id="hero"><div class="wrap hero-g">
+  <div><p class="kick" id="asof">Weekly market prices from Spain</p>
+  <h1>Spanish artisan food, priced like a stock exchange</h1>
+  <p class="lede">See what the trade is paying for olive oil, olives, ibérico, manchego milk and almonds, and which way each price is moving.</p></div>
+  <div class="brd dark num" id="brd"></div>
+</div></div>
+<div class="hazard" id="hz"></div>
+<div class="tape dark num" id="tape" hidden><button class="pp" type="button" id="pp" aria-label="Pause the ticker"></button><div class="run"><div class="in" id="tin"></div></div></div>
+
+<main id="main" tabindex="-1">
+<section class="band" id="market"><div class="wrap">
+  <div class="vh"><h2 id="mt">All prices</h2><p id="md"></p></div>
+  <div id="warn"></div>
+  <div class="cols">
+    <table class="mk num"><thead><tr><th scope="col">Product</th><th scope="col" id="uh">€ per kg</th><th scope="col">Change</th><th scope="col">12 months</th><th scope="col">Quoted</th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="panel q num" id="q" aria-live="polite"></div>
+  </div>
+  <div id="made" hidden></div>
+</div></section>
+
+<section class="band" id="shops" hidden><div class="wrap">
+  <div class="vh"><h2>UK shop prices</h2><p>Normal shelf prices for Spanish products at shops that sell across the UK, worked out per kilo or litre. Each price shows the date it was checked.</p></div>
+  <div class="gap num" id="gap"></div>
+  <div id="shl" class="num"></div>
+  <p class="note" style="margin-top:18px">These are online prices, so a local store may differ. Loyalty and multibuy offers are listed separately and are not used for the price per kilo. Olive prices use the pack weight shown online.</p>
+</div></section>
+
+<section class="band" id="import" hidden><div class="wrap">
+  <div class="vh"><h2>Import costs</h2><p>What a UK business typically pays to bring these products from Spain into Great Britain, on top of the goods themselves.</p></div>
+  <div class="calc">
+    <form class="panel ff" id="cf" onsubmit="return false">
+      <label>Product<select id="c-p"><option value="oil">Olive oil, extra virgin or virgin</option><option value="olive">Table olives, in brine</option><option value="ham">Cured ham</option><option value="saus">Chorizo and other dry sausage</option><option value="cheese">Manchego and other hard cheese</option><option value="nut">Shelled almonds</option><option value="pap">Paprika</option></select></label>
+      <label>Spanish origin proven?<select id="c-o"><option value="y">Yes, with a statement on origin</option><option value="n">No proof, or not EU origin</option></select></label>
+      <label>Value of goods (£)<input id="c-v" inputmode="decimal" value="5000"></label>
+      <label>Net weight (kg)<input id="c-k" inputmode="decimal" value="1000"></label>
+      <label>Freight to the UK (£)<input id="c-f" inputmode="decimal" value="250"><small>An example. Use your haulier’s quote.</small></label>
+      <label>Customs agent (£)<input id="c-a" inputmode="decimal" value="75"><small>Most charge £30 to £150 for each import declaration.</small></label>
+      <label>Safety and security declaration (£)<input id="c-s" inputmode="decimal" value="25"><small>About £25 to £50 if an agent files it.</small></label>
+      <label class="m">Health certificate (£)<input id="c-h" inputmode="decimal" value="200"><small>Up to £200 each. Meat and cheese only.</small></label>
+      <label class="m">Route<select id="c-r"><option value="d">Dover or Eurotunnel</option><option value="o">Another port</option></select></label>
+      <label class="m">Product lines<input id="c-l" inputmode="numeric" value="1"><small>Different commodity codes on the notification.</small></label>
+    </form>
+    <div class="res num" aria-live="polite" id="cr"></div>
+  </div>
+  <h3 class="sub" style="margin-bottom:10px">What applies to each product</h3>
+  <div class="tw"><table class="rates"><thead><tr><th>Product</th><th>Commodity code</th><th>Duty with proof of EU origin</th><th>Duty without it</th><th>Import VAT</th><th>Border paperwork</th></tr></thead><tbody>
+    <tr><td>Extra virgin and virgin olive oil</td><td>1509 20, 1509 30</td><td>0%</td><td>£104 per 100 kg</td><td>0% as food</td><td>Customs declaration</td></tr>
+    <tr><td>Table olives, not in vinegar</td><td>2005 70</td><td>0%</td><td>About 12%, to be confirmed</td><td>0% as food</td><td>Customs declaration</td></tr>
+    <tr><td>Cured ham</td><td>0210 11 31 bone in, 0210 19 boneless</td><td>0%</td><td>£126 per 100 kg</td><td>0% as food</td><td>Customs declaration, import notification and health certificate</td></tr>
+    <tr><td>Chorizo, salchichón and other dry sausage</td><td>1601 00 91</td><td>0%</td><td>About £125 per 100 kg</td><td>0% as food</td><td>Customs declaration, import notification and health certificate</td></tr>
+    <tr><td>Manchego and other hard cheese</td><td>0406 90</td><td>0%</td><td>Look up on the tariff</td><td>0% as food</td><td>Customs declaration, import notification and health certificate</td></tr>
+    <tr><td>Shelled almonds, paprika</td><td>0802 12, 0904 22</td><td>0%</td><td>Look up on the tariff</td><td>0% as food</td><td>Customs declaration</td></tr>
+    <tr><td>Tinned fish</td><td>1604</td><td>0%</td><td>Look up on the tariff</td><td>0% as food</td><td>Ask your agent: fish has its own health and catch certificate rules</td></tr>
+  </tbody></table></div>
+  <p class="note" style="margin:12px 0 26px">Check your exact ten-digit code on the <a href="https://trade-tariff.service.gov.uk/find_commodity">UK tariff</a> before you ship. Rates were looked up on 17 December 2026.</p>
+  <div class="src">
+    <div class="panel"><h3>Getting the 0% duty</h3><p>The supplier puts a statement on origin on the invoice. For consignments over €6,000 they also need a registered exporter (REX) number. Oil bottled in Spain from Tunisian or Moroccan olives doesn’t count as Spanish.</p></div>
+    <div class="panel"><h3>Bringing in meat and cheese</h3><p>Chilled meat products and most cheese are usually medium risk. They need a health certificate from Spain and a notification on the government’s IPAFFS system at least one working day before arrival. Some shelf-stable products are low risk and don’t need the certificate, so check yours.</p></div>
+    <div class="panel"><h3>Border charge for meat and cheese</h3><p>Through Dover or Eurotunnel it is £29 for each product line, or £10 if low risk, for up to five lines. You pay it even if nothing is inspected. <a href="https://www.gov.uk/guidance/common-user-charge-rates-and-eligibility">Other ports set their own rates</a>.</p></div>
+    <div class="panel"><h3>What changes in 2028</h3><p>The UK and EU have agreed to drop health certificates and routine border checks on food between Great Britain and the EU <a href="https://www.gov.uk/guidance/changes-to-importing-and-exporting-food-animals-and-plants">from 1 March 2028</a>, once both sides approve it. Customs declarations stay.</p></div>
+    <div class="panel"><h3>Northern Ireland</h3><p>Goods sent from Spain straight to Northern Ireland move under EU rules, so these customs and border costs don’t apply.</p></div>
+    <div class="panel"><h3>Before your first shipment</h3><ul><li>Get a GB EORI number, which is free.</li><li>Appoint a customs agent.</li><li>Agree who is the importer. Avoid “delivered duty paid” unless the supplier is set up for it.</li><li>For meat and cheese, register for IPAFFS.</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="sources" hidden><div class="wrap">
+  <div class="vh"><h2>Where the prices come from</h2><p>The main board shows published trade prices at the start of the supply chain. UK shop prices and import costs have their own pages.</p></div>
+  <div class="src">
+    <div class="panel"><h3>Olive oil</h3><p>Spain’s average national price, reported each week to the <a href="https://agridata.ec.europa.eu/extensions/DataPortal/olive-oil.html">European Commission</a>. It is for bulk oil and updates automatically.</p><p class="note" id="s-eu"></p></div>
+    <div class="panel"><h3>Table olives</h3><p>Weekly price paid to growers, from <a href="https://ws142.juntadeandalucia.es/agriculturaypesca/observatorio/servlet/FrontController?action=UltimosPrecios&amp;subsector=946728&amp;producto=60001&amp;posicion=0">Andalusia’s price observatory</a>. Olives are only quoted during the harvest, roughly September to November.</p><p class="note" id="s-and"></p></div>
+    <div class="panel"><h3>White pigs</h3><p>Spain’s weekly carcase price for the leanest grade (class S), reported to the <a href="https://agridata.ec.europa.eu/extensions/DataPortal/pigmeat.html">European Commission</a>. It updates automatically.</p><p class="note" id="s-eupig"></p></div>
+    <div class="panel"><h3>Spanish farm exchanges</h3><p>Ibérico pigs and cuts come from Salamanca, manchego milk and almonds from Albacete, and white pork legs from Mercolleida. Where an exchange sets a low and a high, the board shows the midpoint. These are entered by hand.</p><p class="note" id="s-lonja"></p></div>
+    <div class="panel"><h3>What isn’t quoted</h3><p>These sources don’t price finished products such as a cured ham, chorizo, a bottled estate oil or a whole manchego, because each producer sets those. We also found no regular public trade price for paprika, saffron or tinned fish. For all of these, see UK shop prices.</p></div>
+    <div class="panel"><h3>UK shop prices</h3><p>Read from the shops’ own websites: Tesco, Ocado, Waitrose and Brindisa. Supermarkets don’t offer a price feed, so these are entered by hand.</p><p class="note" id="s-ret"></p></div>
+    <div class="panel"><h3>Import costs</h3><p>Duty rates are from the <a href="https://trade-tariff.service.gov.uk/find_commodity">UK tariff</a> and border charges from <a href="https://www.gov.uk/guidance/common-user-charge-rates-and-eligibility">GOV.UK</a>. Agent and declaration fees are typical published ranges. This is a guide, not customs advice.</p></div>
+    <div class="panel"><h3>Reading the changes</h3><p>Change compares a price with the one quoted before it, if the two are no more than 45 days apart. A price with nothing new for 30 days is shown in grey as not quoted, with the date of the latest price held.</p></div>
+    <div class="panel" id="fxp"><h3>Pounds</h3><p id="fxn">Prices are quoted in euros. The pound option appears once the exchange rate has loaded.</p></div>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <p class="fbrand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--hi)"/><path d="M7 21.5l6-6 4.5 4L25 11" stroke="var(--onhi)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><b>Spanish Price Board</b></p>
+  <p>Market prices are a guide to direction, not an offer to buy or sell. Check the original source before you rely on a figure.</p>
+  <p><a href="#shops">UK shop prices</a>, <a href="#import">import costs</a> and <a href="#sources">where the prices come from</a></p>
+</div></footer>
+<script>
+(async()=>{
+const $=id=>document.getElementById(id), DAY=864e5, NS='http://www.w3.org/2000/svg';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const sv=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const ts=d=>Date.parse(d+'T12:00Z');
+const fd=(d,y)=>new Date(ts(d)).toLocaleDateString('en-GB',{day:'numeric',month:'short',...(y?{year:'numeric'}:{}),timeZone:'UTC'});
+let D;
+try{D=window.BOARD_DATA||await(await fetch('data/prices.json',{cache:'no-cache'})).json()}
+catch(e){$('warn').append(el('p','warn','The prices could not be loaded. Check your connection, then reload the page.'));return}
+const PAGES=['shops','import','sources'];
+const now=Date.now(), CATS=[['oil','Olive oil'],['olive','Olives'],['pig','Pigs and pork for curing'],['meat','Cured meats'],['cheese','Cheese'],['nut','Almonds']],SHOP=[['oil','Olive oil'],['olive','Olives'],['meat','Cured meats'],['cheese','Cheese'],['nut','Almonds'],['spice','Paprika and saffron'],['fish','Tinned fish']];
+const VIEWS={all:['All prices','Pick a product to see its chart. These are bulk trade prices per kilo, not shop prices.'],
+ oil:['Olive oil','Average price for bulk oil leaving the mill in Spain. A kilo is about 1.1 litres.',['oil']],
+ olives:['Olives','What growers are paid for fresh table olives, before they are cured and packed. Quoted only during the harvest.',['olive']],
+ pigs:['Pigs and pork','The raw material behind cured meats: what white and ibérico pigs cost, and the cuts that go into ham, chorizo and panceta.',['pig']],
+ meats:['Cured meats','Fresh ibérico hams, shoulders and loins before curing. Finished cured pieces aren’t quoted by the exchange, so see UK shop prices for those.',['meat']],
+ more:['Cheese and almonds','Sheep’s milk for manchego and shelled almonds, from the Albacete exchange. The milk price is per hectograde, a measure of the fat and protein in it, so it can’t be compared with prices per kilo.',['cheese','nut']]};
+const P=D.products.map(p=>{
+  const s=D.series[p.id]||[], n=s.length, last=s[n-1], prev=s[n-2];
+  const close=last&&prev&&ts(last[0])-ts(prev[0])<=45*DAY;
+  const fresh=last&&now-ts(last[0])<=30*DAY;
+  return {...p,s,last,fresh,d:close?last[1]-prev[1]:null,pc:close?(last[1]/prev[1]-1)*100:null,prev:close?prev:null};
+}).filter(p=>p.last);
+const by=Object.fromEntries(P.map(p=>[p.id,p]));
+let cur='eur',view='all',sel='evoo',range=365;
+try{cur=localStorage.spb_cur||cur}catch(e){}
+if(!D.fx)cur='eur';
+const k=()=>cur=='gbp'?D.fx.gbp:1, sg=()=>cur=='gbp'?'£':'€';
+const m=v=>sg()+(v*k()).toFixed(2);
+// keeps hyphenated words such as free-range on one line
+const nm=(t,x)=>{const e=el(t);x.split(' ').forEach((w,i)=>{if(i)e.append(' ');const s=el('span','',w);s.style.whiteSpace='nowrap';e.append(s)});return e};
+const arrow=d=>{const s=sv('svg',{viewBox:'0 0 10 10','aria-hidden':'true'});s.append(sv('path',{d:d>0?'M5 1l4.5 8h-9z':d<0?'M5 9L.5 1h9z':'M1 4h8v2H1z',fill:'currentColor'}));return s};
+// prices that round to no change are shown as unchanged
+const move=(p,long)=>{if(p.d==null)return el('span','mv fl',p.fresh?'First quote':'Not quoted');
+  const flat=Math.abs(p.pc)<.05,d=flat?0:p.d,e=el('span','mv '+(d>0?'up':d<0?'dn':'fl'));
+  const sign=d>0?'+':d<0?'−':'';
+  e.append(arrow(d),el('span','',flat?'No change':(long?sign+sg()+Math.abs(p.d*k()).toFixed(2)+' ('+sign+Math.abs(p.pc).toFixed(1)+'%)':sign+Math.abs(p.pc).toFixed(1)+'%')));
+  return e};
+const segs=s=>{const o=[];s.forEach((p,i)=>{if(!i||ts(p[0])-ts(s[i-1][0])>45*DAY)o.push([]);o.at(-1).push(p)});return o};
+function spark(p){
+  const W=84,H=28,s=p.s.filter(x=>now-ts(x[0])<=365*DAY),g=sv('svg',{viewBox:`0 0 ${W} ${H}`,'aria-hidden':'true'});
+  if(!s.length)return g;
+  const v=s.map(x=>x[1]),lo=Math.min(...v),hi=Math.max(...v),X=d=>4+(1-(now-ts(d))/(365*DAY))*(W-8),Y=a=>hi==lo?H/2:H-4-(a-lo)/(hi-lo)*(H-8);
+  for(const q of segs(s)){if(q.length>1)g.append(sv('path',{d:'M'+q.map(x=>X(x[0]).toFixed(1)+' '+Y(x[1]).toFixed(1)).join('L'),fill:'none',stroke:'var(--acc)','stroke-width':1.8,'stroke-linejoin':'round'}));}
+  for(const q of segs(s)){const e=q.at(-1);g.append(sv('circle',{cx:X(e[0]),cy:Y(e[1]),r:2.4,fill:'var(--acc)'}))}
+  return g}
+function rows(){
+  const tb=$('rows');tb.replaceChildren();$('uh').textContent=sg()+' per kg';
+  const c=VIEWS[view][2];
+  for(const [id,name] of CATS){ if(c&&!c.includes(id))continue;
+    if(!c||c.length>1){const g=el('tr','grp'),t=el('td','',name);t.colSpan=5;g.append(t);tb.append(g)}
+    for(const p of P.filter(x=>x.cat==id)){
+      const r=el('tr','r'+(p.id==sel?' on':''));r.dataset.id=p.id;
+      const a=el('td'),b=el('button','nm');b.type='button';b.setAttribute('aria-pressed',p.id==sel);
+      const t=el('span');t.append(nm('b',p.name),el('small','',p.stage));b.append(el('span','sy',p.sym),t);a.append(b);
+      const pr=el('td','pr'+(p.fresh?'':' old'),m(p.last[1])),un=p.unit&&pr.append(el('small','un',p.unit)),mob=el('span','mob');
+      mob.append(p.fresh?move(p):el('span','fl',fd(p.last[0])));pr.append(mob);
+      const ch=el('td','c');ch.append(p.fresh?move(p):el('span','mv fl','Not quoted'));
+      const sp=el('td','sp');sp.append(spark(p));
+      r.append(a,pr,ch,sp,el('td','dt',fd(p.last[0])));
+      r.onclick=()=>pick(p.id,true);tb.append(r)}}}
+function pick(id,go){sel=id;const f=document.activeElement?.closest?.('tr.r');rows();quote();
+  if(f)document.querySelector(`tr[data-id=${id}] button`)?.focus({preventScroll:true});
+  if(go&&innerWidth<=980)$('q').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
+function quote(){
+  const p=by[sel],q=$('q');q.replaceChildren();
+  const h=el('div','qh'),t=el('div');t.append(el('h3','',p.name),el('small','',p.es));h.append(t,el('span','sy',p.sym));h.lastChild.style.padding='0 10px';
+  const pr=el('div','qp');pr.append(el('b','',m(p.last[1])),el('span','u',p.unit||'per kg'));if(p.fresh)pr.append(move(p,true));
+  const bits=[p.stage+'.',(p.fresh?'Quoted ':'No current quote. Latest price held is from ')+fd(p.last[0],true)+(p.prev&&p.fresh?', compared with '+fd(p.prev[0]):'')+'.'];
+  if(p.last[2]&&p.last[2]!=p.last[3])bits.push('Exchange range '+m(p.last[2])+' to '+m(p.last[3])+'.');
+  q.append(h,pr,el('p','note',bits.join(' ')));
+  const cs=el('div','chips');
+  for(const [d,n] of [[92,'3 months'],[365,'1 year'],[1e5,'All']]){const b=el('button','chip',n);b.type='button';b.setAttribute('aria-pressed',range==d);b.onclick=()=>{range=d;quote();[...document.querySelectorAll('#q .chip')].find(x=>x.textContent==n)?.focus()};cs.append(b)}
+  const ch=el('div','ch');q.append(cs,ch);chart(ch,p);
+  const y=p.s.filter(x=>now-ts(x[0])<=365*DAY);
+  if(y.length>1){const hi=y.reduce((a,b)=>b[1]>a[1]?b:a),lo=y.reduce((a,b)=>b[1]<a[1]?b:a),g=el('div','hl');
+    for(const [n,x] of [['12-month high',hi],['12-month low',lo]]){const d=el('div');d.append(el('span','',n),el('b','',m(x[1])),el('span','',fd(x[0],true)));g.append(d)}
+    q.append(g,el('p','note',`From ${y.length} prices held for the last 12 months, starting ${fd(y[0][0],true)}.`))}
+  const de=el('details');de.append(el('summary','','Show the figures'));const f=el('div','fig'),tb=el('table'),hr=el('tr');
+  const L=p.s.some(x=>x[2]&&x[2]!=x[3]);for(const n of ['Date',...(L?['Low','High']:[]),L?'Midpoint':'Price'])hr.append(el('th','',n));tb.append(hr);
+  for(const x of [...p.s].reverse()){const r=el('tr');r.append(el('td','',fd(x[0],true)),...(L?[el('td','',m(x[2])),el('td','',m(x[3]))]:[]),el('td','',m(x[1])));tb.append(r)}
+  f.append(tb);de.append(f);q.append(de)}
+function chart(box,p){
+  const s=p.s.filter(x=>now-ts(x[0])<=range*DAY);
+  if(!s.length){const e=el('p','note',`No prices in this period. The latest one held is from ${fd(p.last[0],true)}.`);e.style.padding='40px 0';box.append(e);return}
+  const W=Math.max(box.clientWidth,260),H=230,l=46,r=10,t=14,b=28,v=s.map(x=>x[1]*k());
+  let lo=Math.min(...v),hi=Math.max(...v);const pad=(hi-lo)*.12||hi*.05;lo-=pad;hi+=pad;
+  const raw=(hi-lo)/4,e10=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(x=>x*e10).find(x=>x>=raw);
+  const x1=now,x0=Math.min(ts(s[0][0]),range<1e5?now-range*DAY:1e15),X=d=>l+(ts(d)-x0)/(x1-x0)*(W-l-r),Y=a=>t+(hi-a)/(hi-lo)*(H-t-b);
+  const g=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img',tabindex:0,'aria-label':`${p.name}: ${s.length} prices from ${fd(s[0][0],true)} to ${fd(s.at(-1)[0],true)}. Use the left and right arrow keys to read each one.`});
+  const tx=(x,y,c,a='end')=>{const n=sv('text',{x,y,'text-anchor':a});n.textContent=c;g.append(n)};
+  for(let a=Math.ceil(lo/st)*st;a<=hi;a+=st){g.append(sv('line',{x1:l,x2:W-r,y1:Y(a),y2:Y(a),stroke:'var(--line)'}));tx(l-8,Y(a)+4,sg()+a.toFixed(st<.1?2:st<1||st%1?2:0))}
+  const months=(x1-x0)/DAY/30.4,step=Math.max(1,Math.ceil(months/Math.max(2,Math.floor((W-l)/74)))),d=new Date(x0);d.setUTCDate(1);d.setUTCHours(12,0,0,0);d.setUTCMonth(d.getUTCMonth()+1);
+  for(;+d<x1;d.setUTCMonth(d.getUTCMonth()+step)){const x=l+(d-x0)/(x1-x0)*(W-l-r);if(x<W-30)tx(x,H-6,d.toLocaleDateString('en-GB',{month:'short',...(months>13?{year:'2-digit'}:{}),timeZone:'UTC'}),x<l+20?'start':'middle')}
+  for(const q of segs(s)){if(q.length>1)g.append(sv('path',{d:'M'+q.map(x=>X(x[0]).toFixed(1)+' '+Y(x[1]*k()).toFixed(1)).join('L'),fill:'none',stroke:'var(--acc)','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'}));
+    const e=q.at(-1);g.append(sv('circle',{cx:X(e[0]),cy:Y(e[1]*k()),r:4.5,fill:'var(--acc)',stroke:'var(--panel)','stroke-width':2}))}
+  const cl=sv('line',{y1:t,y2:H-b,stroke:'var(--mute)',visibility:'hidden'}),dot=sv('circle',{r:5,fill:'var(--acc)',stroke:'var(--panel)','stroke-width':2,visibility:'hidden'});
+  g.append(cl,dot);const tip=el('div','tip');tip.hidden=true;box.append(g,tip);let i=s.length-1;
+  const show=n=>{i=n;const q=s[n],x=X(q[0]);cl.setAttribute('x1',x);cl.setAttribute('x2',x);dot.setAttribute('cx',x);dot.setAttribute('cy',Y(q[1]*k()));cl.setAttribute('visibility','visible');dot.setAttribute('visibility','visible');
+    tip.replaceChildren(el('b','',m(q[1])),document.createTextNode(fd(q[0],true)+(q[2]&&q[2]!=q[3]?`, ${m(q[2])} to ${m(q[3])}`:'')));tip.hidden=false;tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,x-tip.offsetWidth/2))+'px';tip.style.top=(Y(q[1]*k())>90?0:H-b-56)+'px'};
+  const hide=()=>{tip.hidden=true;cl.setAttribute('visibility','hidden');dot.setAttribute('visibility','hidden')};
+  const at=e=>{const x=e.clientX-g.getBoundingClientRect().left;show(s.reduce((a,q,n)=>Math.abs(X(q[0])-x)<Math.abs(X(s[a][0])-x)?n:a,0))};
+  g.onpointermove=at;g.onpointerdown=at;g.onpointerleave=hide;g.onblur=hide;g.onfocus=()=>{if(g.matches(':focus-visible'))show(i)};
+  g.onkeydown=e=>{const n={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:s.length-1}[e.key];if(n!=null&&s[n]){e.preventDefault();show(n)}}}
+// what each cured meat starts as, with the latest raw price
+const MADE=[['Serrano-type ham','Back leg of a white pig','wham'],['Ibérico ham','Back leg of an ibérico pig','jcc'],['Paleta (shoulder ham)','Front leg of an ibérico pig','pcc'],['Lomo','Loin, cured whole','lcc'],['Chorizo and salchichón','Lean trimmings and belly, minced','lean'],['Panceta','Belly','belly']];
+function made(){const b=$('made'),on=view=='pigs'||view=='meats';b.hidden=!on;if(!on)return;
+  const t=el('table','rates num'),h=el('tr'),B=el('tbody'),H=el('thead');for(const n of ['Cured product','Made from','Latest raw price','Quoted'])h.append(el('th','',n));H.append(h);
+  for(const [a,c,id] of MADE){const p=by[id];if(!p)continue;const r=el('tr');r.append(el('td','',a),el('td','',c),el('td','',m(p.last[1])+' per kg'),el('td','',fd(p.last[0],true)));B.append(r)}
+  t.append(H,B);const w=el('div','tw');w.append(t);b.replaceChildren(el('h3','sub','What cured meats are made from'),w,el('p','note','Pork is the main meat: white pigs for serrano-type ham and most chorizo, ibérico pigs for the premium lines. A ham loses roughly a third of its weight as it cures, so the cured cost per kilo is well above the raw price. Prices shown for ibérico are the free-range grade where there is one.'))}
+function tape(){
+  const L=P.filter(p=>p.fresh);$('tape').hidden=!L.length||PAGES.includes(view);
+  const mk=h=>{const u=el('ul');if(h)u.setAttribute('aria-hidden','true');for(const p of L){const i=el('li');i.append(el('b','',p.sym),el('span','',m(p.last[1])),move(p));u.append(i)}return u};
+  $('tin').replaceChildren(mk(),mk(1));$('tin').style.setProperty('--t',L.length*4.5+'s');
+  const B=$('brd');B.replaceChildren();
+  for(const id of ['evoo','jcc','pb100','wpig','marc']){const p=by[id];if(!p)continue;const b=el('button');b.type='button';b.append(el('span','bs',p.sym),el('span','bn',p.name),el('span','bp',m(p.last[1])),p.fresh?move(p):el('span','mv fl',fd(p.last[0])));b.onclick=()=>{pick(id);$('market').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};B.append(b)}}
+const PP=['M7 5h4v14H7zM13 5h4v14h-4z','M8 5l11 7-11 7z'];let off=false;
+const pp=()=>{const s=sv('svg',{viewBox:'0 0 24 24',width:20,height:20,'aria-hidden':'true'});s.append(sv('path',{d:PP[+off],fill:'currentColor'}));$('pp').replaceChildren(s);$('pp').setAttribute('aria-label',off?'Play the ticker':'Pause the ticker');$('tape').classList.toggle('off',off)};
+$('pp').onclick=()=>{off=!off;pp()};pp();
+function draw(){
+  document.querySelectorAll('#cur button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==cur));
+  const src=PAGES.includes(view);$('market').hidden=src;for(const x of PAGES)$(x).hidden=view!=x;$('cur').hidden=!D.fx||src;$('hero').hidden=$('hz').hidden=view!='all';tape();
+  if(src)return;
+  $('mt').textContent=VIEWS[view][0];$('md').textContent=VIEWS[view][1];
+  const c=VIEWS[view][2];if(c&&!c.includes(by[sel].cat))sel=P.find(p=>c.includes(p.cat)).id;made();rows();quote()}
+function route(first){const h=location.hash.slice(1),v=VIEWS[h]||PAGES.includes(h)?h:'all';if(h=='main')return;view=v;
+  document.querySelectorAll('nav a').forEach(a=>{const on=a.hash=='#'+v;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-60});
+  draw();if(!first)scrollTo(0,0)}
+addEventListener('hashchange',()=>route());
+let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!=w){w=innerWidth;if(!PAGES.includes(view))quote()}});
+if(D.fx){$('cur').hidden=false;$('cur').onclick=e=>{const c=e.target.dataset.c;if(!c)return;cur=c;try{localStorage.spb_cur=c}catch(e){}draw()};
+  $('fxn').textContent=`Prices are quoted in euros. Pounds use ${D.fx.src=='market'?'a market':'the European Central Bank'} rate of £${D.fx.gbp.toFixed(4)} to €1 (${fd(D.fx.date,true)}) for every date, so the charts show the market moving and not the currency.`}
+const newest=s=>{const a=P.filter(p=>p.src==s).map(p=>p.last[0]).sort().at(-1);return a?fd(a,true):'none yet'};
+for(const s of ['eu','and','eupig','lonja'])$('s-'+s).textContent='Latest price held: '+newest(s)+'.'+(D.problems?.[s]?' The last automatic refresh did not get through.':'');
+const bad={eu:'olive oil',and:'table olive',eupig:'white pig'},b=Object.keys(bad).filter(x=>D.problems?.[x]);
+if(b.length)$('warn').append(el('p','warn',`The latest ${b.map(x=>bad[x]).join(' and ')} prices could not be collected at the last update, so you are seeing the most recent ones held.`));
+// UK shop prices
+const R=D.retail||[],gb=v=>'£'+v.toLocaleString('en-GB',{minimumFractionDigits:v>=1000?0:2,maximumFractionDigits:v>=1000?0:2});
+{const box=$('shl');
+ for(const [id,name] of SHOP){const L=R.filter(x=>x.cat==id).sort((a,b)=>a.per-b.per);if(!L.length)continue;
+  const u=L[0].unit=='l'?'litre':'kg',t=el('table','mk shop'),h=el('thead'),hr=el('tr'),b=el('tbody');
+  for(const [n,c] of [['Product',''],['Shop','k'],['Pack price','k'],['£ per '+u,''],['Checked','k']]){const th=el('th',c,n);th.scope='col';hr.append(th)}h.append(hr);
+  for(const x of L){const r=el('tr'),a=el('td'),n=el('div','nm'),l=el('a','',x.name);l.href=x.url;l.target='_blank';l.rel='noopener';const bb=el('b');bb.append(l);n.append(bb);
+   if(x.offer)n.append(el('span','of','Offer: '+x.offer.replace(/(\d+\.\d\d)/g,'£$1')));n.append(el('span','mob',`${x.shop}, ${x.pack} for ${gb(x.price)}, ${fd(x.checked)}`));a.append(n);
+   r.append(a,el('td','k',x.shop),el('td','k',`${gb(x.price)} for ${x.pack}`),el('td','pr',gb(x.per)),el('td','dt k',fd(x.checked)));b.append(r)}
+  t.append(h,b);box.append(el('h3','sub',name),t)}
+ const oil=R.filter(x=>x.cat=='oil').map(x=>x.per).sort((a,b)=>a-b),G=$('gap'),card=(v,n)=>{const d=el('div');d.append(el('b','',v),el('span','',n));G.append(d)};
+ if(oil.length&&by.evoo&&D.fx){const bulk=by.evoo.last[1]*.916*D.fx.gbp;card(gb(bulk),'Bulk extra virgin at a Spanish mill, per litre');card(gb(oil[0]),'Lowest shelf price here for Spanish extra virgin, per litre');card((oil[0]/bulk).toFixed(1)+' times','What the shelf price is, compared with bulk oil. The gap covers bottling, transport, brand, shop margin and everything between.')}
+ $('s-ret').textContent=R.length?'Prices checked between '+fd(R.map(x=>x.checked).sort()[0],true)+' and '+fd(R.map(x=>x.checked).sort().at(-1),true)+'.':'None held yet.'}
+// import cost calculator
+{const I={oil:{kg:1.04,meat:0,code:'1509 20'},olive:{pct:.12,meat:0,code:'2005 70'},ham:{kg:1.26,meat:1,code:'0210'},saus:{kg:1.25,meat:1,code:'1601 00 91'},cheese:{meat:1},nut:{meat:0},pap:{meat:0}};
+ const V=i=>{const v=parseFloat($(i).value.replace(/[£,\s]/g,''));return v>0?v:0},w=v=>'£'+v.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const calc=()=>{const p=I[$('c-p').value],ok=$('c-o').value=='y',v=V('c-v'),kg=V('c-k'),f=V('c-f');
+  document.querySelectorAll('#cf .m').forEach(x=>x.hidden=!p.meat);
+  const duty=ok?0:p.kg?p.kg*kg:p.pct?p.pct*(v+f):null,lines=Math.min(5,Math.max(1,Math.round(V('c-l')))),dover=$('c-r').value=='d';
+  const L=[['Freight',f],['Import duty',duty,ok?'0% under the UK and EU trade deal':p.kg?`£${(p.kg*100).toFixed(0)} per 100 kg`:p.pct?'About 12% of goods plus freight, to be confirmed':'Look up the rate on the UK tariff. Not in the total'],['Import VAT',0,'Food is zero-rated'],['Customs agent',V('c-a')],['Safety and security',V('c-s')]];
+  if(p.meat)L.push(['Health certificate',V('c-h')],['Border charge',dover?29*lines:null,dover?`£29 for ${lines==1?'one line':lines+' lines'}, medium risk`:'Set by the port, so ask them. Not in the total']);
+  const t=L.reduce((a,x)=>a+(x[1]||0),0),c=t-f,R=$('cr');R.replaceChildren(el('p','','Cost to import, on top of the goods'),el('div','big',w(t)));
+  const tb=el('table');for(const [n,x,s] of L){const r=el('tr'),a=el('td','',n);if(s)a.append(el('small','',s));r.append(a,el('td','',x==null?'Ask':w(x)));tb.append(r)}
+  R.append(tb,el('p','',(kg?`That adds ${w(t/kg)} per kg, so the goods land at ${w((v+t)/kg)} per kg. `:'')+`Customs and border costs alone are ${w(c)}${v?`, or ${(c/v*100).toFixed(1)}% of the goods`:''}.`))};
+ $('cf').addEventListener('input',calc);calc()}
+$('asof').textContent='Latest prices from '+fd(P.map(p=>p.last[0]).sort().at(-1),true);
+route(true);
+})();
+</script>
+</body>
+</html>

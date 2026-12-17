@@ -1,0 +1,37 @@
+cat,name,shop,pack,amount,unit,price,offer,checked,url
+oil,La Española extra virgin,Tesco,1 litre,1,l,12.50,8.30 with Clubcard to 28 Dec,2026-12-17,https://www.tesco.com/shop/en-GB/browse/food-cupboard/cooking-ingredients/oils-and-cooking-fats/extra-virgin-olive-oil
+oil,Tesco Finest Spanish extra virgin,Tesco,500ml,0.5,l,7.00,,2026-12-17,https://www.tesco.com/shop/en-GB/browse/food-cupboard/cooking-ingredients/oils-and-cooking-fats/extra-virgin-olive-oil
+oil,Citizens of Soil Spanish organic extra virgin,Tesco,500ml,0.5,l,19.00,15.00 with Clubcard to 28 Dec,2026-12-17,https://www.tesco.com/shop/en-GB/browse/food-cupboard/cooking-ingredients/oils-and-cooking-fats/extra-virgin-olive-oil
+olive,Perelló manzanilla pitted picante,Ocado,600g,0.6,kg,9.00,,2026-12-17,https://www.ocado.com/categories/world-foods/spanish/tapas-snacks-olives/olives/7d2c157d-a3b9-4d8b-bd50-ad6e71ace799
+olive,M&S Spanish pitted manzanilla,Ocado,157g,0.157,kg,4.00,Any 2 for 7.00,2026-12-17,https://www.ocado.com/categories/world-foods/spanish/tapas-snacks-olives/olives/7d2c157d-a3b9-4d8b-bd50-ad6e71ace799
+olive,Perelló manzanilla with chilli,Ocado,150g,0.15,kg,4.50,4.00,2026-12-17,https://www.ocado.com/categories/world-foods/spanish/tapas-snacks-olives/olives/7d2c157d-a3b9-4d8b-bd50-ad6e71ace799
+olive,Perelló gordal pitted picante,Ocado,150g,0.15,kg,5.10,,2026-12-17,https://www.ocado.com/categories/world-foods/spanish/tapas-snacks-olives/olives/7d2c157d-a3b9-4d8b-bd50-ad6e71ace799
+meat,Mild and smoky chorizo ring,Waitrose,225g,0.225,kg,3.95,,2026-10-20,https://www.waitrose.com/ecom/shop/browse/groceries/fresh_and_chilled/cooked_meats_deli_and_dips/continental_meats_and_salami/spanish_meats
+meat,Campodulce serrano ham slices,Brindisa,500g,0.5,kg,15.25,,2026-12-17,https://brindisa.com/collections/charcuterie-pate
+meat,Spanish serrano ham,Waitrose,90g,0.09,kg,3.75,3.25,2026-10-20,https://www.waitrose.com/ecom/shop/browse/groceries/fresh_and_chilled/cooked_meats_deli_and_dips/continental_meats_and_salami/spanish_meats
+meat,Teruel cured loin slices,Brindisa,100g,0.1,kg,5.50,,2026-12-17,https://brindisa.com/collections/charcuterie-pate
+meat,Alejandro Magno chorizo slices,Brindisa,100g,0.1,kg,5.95,,2026-12-17,https://brindisa.com/collections/charcuterie-pate
+meat,No.1 free-range ibérico shoulder (50%),Waitrose,80g,0.08,kg,6.00,4.80,2026-10-20,https://www.waitrose.com/ecom/shop/browse/groceries/fresh_and_chilled/cooked_meats_deli_and_dips/continental_meats_and_salami/spanish_meats
+meat,Acorn-fed ibérico chorizo (75%),Brindisa,100g,0.1,kg,8.95,,2026-12-17,https://brindisa.com/collections/charcuterie-pate
+meat,No.1 hand-carved acorn-fed ibérico ham,Waitrose,55g,0.055,kg,10.00,8.00,2026-10-20,https://www.waitrose.com/ecom/shop/browse/groceries/fresh_and_chilled/cooked_meats_deli_and_dips/continental_meats_and_salami/spanish_meats
+meat,Hand-carved acorn-fed ibérico ham (75%),Brindisa,100g,0.1,kg,29.00,,2026-12-17,https://brindisa.com/collections/charcuterie-pate
+meat,Señorío hand-carved acorn-fed ibérico ham (100%),Brindisa,100g,0.1,kg,31.75,,2026-12-17,https://brindisa.com/collections/charcuterie-pate
+oil,Brindisa arbequina,Brindisa,1 litre,1,l,20.25,,2026-12-17,https://brindisa.com/collections/oils-vinegars
+oil,Perelló extra virgin,Brindisa,500ml,0.5,l,10.95,,2026-12-17,https://brindisa.com/collections/oils-vinegars
+oil,Núñez de Prado extra virgin,Brindisa,1 litre,1,l,29.95,23.96,2026-12-17,https://brindisa.com/collections/oils-vinegars
+olive,Perelló gordal spicy pitted,Brindisa,600g,0.6,kg,15.95,,2026-12-17,https://brindisa.com/collections/olives-nuts-snacks
+meat,Hot cooking chorizo,Brindisa,350g,0.35,kg,6.95,,2026-12-17,https://brindisa.com/collections/best-sellers
+meat,Señorío whole acorn-fed ibérico ham (100%),Brindisa,"7kg, on the bone",7,kg,714.00,,2026-12-17,https://brindisa.com/collections/best-sellers
+cheese,Villarejo vegetarian manchego,Brindisa,250g,0.25,kg,10.50,,2026-12-17,https://brindisa.com/collections/manchego-cheese
+cheese,1605 mature manchego,Brindisa,230g,0.23,kg,13.25,,2026-12-17,https://brindisa.com/collections/manchego-cheese
+cheese,Hualdo mature manchego,Brindisa,200g,0.2,kg,12.95,,2026-12-17,https://brindisa.com/collections/manchego-cheese
+nut,Perelló salted Catalan almonds,Brindisa,1kg,1,kg,39.50,,2026-12-17,https://brindisa.com/collections/olives-nuts-snacks
+nut,Perelló salted marcona almonds,Brindisa,1kg,1,kg,49.00,,2026-12-17,https://brindisa.com/collections/best-sellers
+nut,Perelló salted marcona almonds,Brindisa,150g,0.15,kg,8.25,,2026-12-17,https://brindisa.com/collections/olives-nuts-snacks
+spice,"La Chinata smoked paprika, mild",Brindisa,750g,0.75,kg,27.50,,2026-11-27,https://brindisa.com/collections/saffron-paprika-and-herbs
+spice,"La Chinata smoked paprika, mild",Brindisa,70g,0.07,kg,3.50,,2026-11-27,https://brindisa.com/collections/saffron-paprika-and-herbs
+spice,Brindisa saffron,Brindisa,8g,0.008,kg,50.95,,2026-11-27,https://brindisa.com/collections/saffron-paprika-and-herbs
+spice,La Mancha saffron,Brindisa,0.5g,0.0005,kg,8.95,,2026-11-27,https://brindisa.com/collections/saffron-paprika-and-herbs
+fish,La Narval sardines in olive oil,Brindisa,120g,0.12,kg,4.25,,2026-12-17,https://brindisa.com/collections/fish-seafood
+fish,Ortiz bonito tuna in olive oil,Brindisa,112g,0.112,kg,6.75,,2026-12-17,https://brindisa.com/collections/fish-seafood
+fish,Ortiz cured anchovy fillets,Brindisa,95g,0.095,kg,14.95,,2026-12-17,https://brindisa.com/collections/fish-seafood

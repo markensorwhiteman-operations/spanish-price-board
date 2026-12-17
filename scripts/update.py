@@ -82,9 +82,13 @@ def andalusia_prices(products, page=None):
     """The observatory shows the last eight weeks, so each run adds to the history already held."""
     page = page or get(AND)
     weeks = []
-    for d in re.findall(r"\(\s*\d+/\d+/\d+\s*-\s*(\d+/\d+/\d+)\s*\)", page):
+    text = html.unescape(re.sub(r"<[^>]+>", " ", page)).replace("\xa0", " ")
+    for d in re.findall(r"\d+/\d+/\d+\s*[-\u2013\u2014a]\s*(\d+/\d+/\d+)", text):
         if iso(d) not in weeks:
             weeks.append(iso(d))
+    if not weeks:
+        at = text.find("Semana")
+        print("No weeks found near:", repr(re.sub(r"\s+", " ", text[at:at + 400])))
     out = {p["id"]: {} for p in products}
     for tr in re.findall(r"<tr\b.*?</tr>", page, re.S | re.I):
         cells = [html.unescape(re.sub(r"<[^>]+>", "", c)).strip() for c in

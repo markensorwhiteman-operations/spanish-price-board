@@ -8,6 +8,7 @@ on:
     paths: [data/exchanges.csv, data/retail.csv, data/products.json, scripts/update.py, .github/workflows/update-prices.yml]
 permissions:
   contents: write
+  pages: write
 concurrency: update-prices
 jobs:
   update:
@@ -23,3 +24,7 @@ jobs:
           git add data/prices.json
           git commit -m "Update prices"
           git push
+          # commits made by this job don't republish the web page on their own
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
